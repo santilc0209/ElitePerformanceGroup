@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elite Performance Group · Atleta Pro</title>
+  <meta name="description" content="Presentación corporativa de Elite Performance Group y su app Atleta Pro: misión, visión, equipo y propuesta de valor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Paleta provista */
+      --c1:#96dab8; /* verde suave */
+      --c2:#f0d7d6; /* beige claro */
+      --c3:#ec2a00; /* rojo intenso */
+      --c4:#e6512c; /* naranja rojizo */
+      /* Neutros */
+      --bg:#0b0e12; /* fondo oscuro estilo mockup */
+      --panel:#121620; 
+      --text:#e9edf3; 
+      --muted:#a7b0bd; 
+      --ring: rgba(230,81,44,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(60% 50% at 50% 10%, rgba(236,42,0,.15), transparent 60%) , var(--bg);
+      color:var(--text);
+      line-height:1.6; 
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* NAV */
+    header{position:sticky; top:0; z-index:10; background:rgba(11,14,18,.75); backdrop-filter: blur(10px); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:14px}
+    .tag{font-weight:700; letter-spacing:.5px}
+    .cta{display:inline-flex; align-items:center; gap:.5rem; padding:.7rem 1rem; border-radius:12px; background:linear-gradient(135deg, var(--c3), var(--c4)); color:white; border:none; box-shadow:0 10px 30px -10px var(--ring)}
+    .cta:hover{transform:translateY(-1px)}
+
+    /* HERO */
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:42px; padding:64px 0 32px}
+    .hero h1{font-size: clamp(2rem, 4vw + .5rem, 4rem); line-height:1.1; margin:0 0 12px}
+    .hero p{color:var(--muted); margin:0 0 24px}
+    .pill{display:inline-flex; gap:.5rem; align-items:center; background:rgba(150,218,184,.12); color:var(--c1); padding:.4rem .75rem; border-radius:999px; font-weight:600; font-size:.9rem; border:1px solid rgba(150,218,184,.3)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.06); border-radius:20px; padding:24px}
+
+    /* LOGO MOCK */
+    .logo-wrap{display:grid; place-items:center; aspect-ratio:1/1; background:var(--panel); border-radius:24px; box-shadow:0 10px 40px -10px rgba(0,0,0,.5); position:relative}
+    .logo-title{position:absolute; bottom:14px; left:16px; font-weight:700; letter-spacing:.08em; color:#dfe6ee}
+    svg{max-width:380px; width:90%}
+
+    /* SECTIONS */
+    section{padding:64px 0}
+    h2{font-size: clamp(1.4rem, 2.3vw + .5rem, 2.2rem); margin:0 0 22px}
+    .grid{display:grid; gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+    }
+
+    /* TEAM */
+    .member{display:flex; gap:16px; align-items:center; padding:16px; border-radius:16px; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06)}
+    .avatar{width:54px; height:54px; border-radius:50%; background:linear-gradient(135deg, var(--c1), transparent), linear-gradient(135deg, var(--c4), var(--c3)); display:grid; place-items:center; font-weight:800}
+    .role{color:var(--muted); font-size:.95rem}
+
+    /* COLOR PALETTE */
+    .swatches{display:flex; gap:14px; flex-wrap:wrap}
+    .swatch{width:120px; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.06)}
+    .swatch .chip{height:68px}
+    .swatch .meta{padding:8px 10px; font-size:.9rem; background:rgba(0,0,0,.25)}
+
+    /* FOOTER */
+    footer{border-top:1px solid rgba(255,255,255,.06); padding:28px 0 54px; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- Mini logo icon -->
+        <svg viewBox="0 0 240 240" width="40" height="40" aria-hidden="true">
+          <defs>
+            <linearGradient id="ring" x1="0" x2="1">
+              <stop offset="0%" stop-color="var(--c3)" />
+              <stop offset="100%" stop-color="var(--c4)" />
+            </linearGradient>
+            <linearGradient id="Agrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="var(--c1)" />
+              <stop offset="100%" stop-color="var(--c2)" />
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="100" fill="none" stroke="url(#ring)" stroke-width="14" />
+          <path d="M60 170 L120 40 L180 170" fill="none" stroke="url(#Agrad)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M95 130 H170" stroke="#e9edf3" stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <strong>Elite Performance Group</strong>
+      </div>
+      <a class="cta" href="#contacto">Quiero saber más</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="pill">App: <strong>Atleta Pro</strong></span>
+        <h1>Entrenamiento y nutrición <span style="color:var(--c1)">personalizados</span> para alto rendimiento</h1>
+        <p>Combinamos inteligencia artificial y análisis de datos para crear planes de entrenamiento y alimentación que se adaptan a tu deporte, objetivos y características físicas.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <a class="cta" href="#mision">Nuestra misión</a>
+          <a class="cta" style="background:linear-gradient(135deg,var(--c1),var(--c2)); color:#111" href="#equipo">Conoce el equipo</a>
+        </div>
+      </div>
+      <div class="logo-wrap card">
+        <!-- Logo composable inspirado en el mockup enviado -->
+        <svg viewBox="0 0 600 600" role="img" aria-label="Logo Atleta Pro">
+          <defs>
+            <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--c3)"/>
+              <stop offset="100%" stop-color="var(--c4)"/>
+            </linearGradient>
+            <linearGradient id="gA" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--c1)"/>
+              <stop offset="100%" stop-color="var(--c2)"/>
+            </linearGradient>
+          </defs>
+          <circle cx="300" cy="300" r="240" fill="none" stroke="url(#gRing)" stroke-width="28"/>
+          <path d="M160 450 L300 120 L440 450" fill="none" stroke="url(#gA)" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M230 330 H455" stroke="#e9edf3" stroke-width="40" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-title">ATLETA PRO</div>
+      </div>
+    </section>
+
+    <!-- MISION & VISION -->
+    <section id="mision">
+      <div class="grid cols-2">
+        <article class="card">
+          <h2>🎯 Misión</h2>
+          <p>Brindar a los atletas de alto rendimiento planes de entrenamiento y nutrición personalizados, basados en sus características físicas, su disciplina y sus objetivos, utilizando inteligencia artificial y análisis de datos para maximizar rendimiento y bienestar.</p>
+        </article>
+        <article class="card">
+          <h2>👁️ Visión</h2>
+          <p>Ser la plataforma líder en Latinoamérica para la optimización del rendimiento deportivo, reconocida por su innovación, efectividad y por impulsar el éxito de atletas en todas las disciplinas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo">
+      <h2>👥 Equipo</h2>
+      <div class="grid cols-3">
+        <div class="member">
+          <div class="avatar">SL</div>
+          <div>
+            <strong>Santiago Lopez</strong>
+            <div class="role">CEO & Fundador</div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="avatar">MT</div>
+          <div>
+            <strong>Martío Testa Vargas</strong>
+            <div class="role">COO · Operaciones</div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="avatar">CT</div>
+          <div>
+            <strong>Directora de Tecnología</strong>
+            <div class="role">Arquitectura · App & Plataforma</div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="avatar">ND</div>
+          <div>
+            <strong>Nutricionista Deportivo</strong>
+            <div class="role">Planes alimenticios personalizados</div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="avatar">ER</div>
+          <div>
+            <strong>Entrenador de Alto Rendimiento</strong>
+            <div class="role">Rutinas por disciplina</div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="avatar">IA</div>
+          <div>
+            <strong>Especialista en IA y Datos</strong>
+            <div class="role">Modelos · Recolección · Analítica</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALOR Y CARACTERÍSTICAS -->
+    <section>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Personalización total</h3>
+          <p>Algoritmos que se adaptan a tu edad, biometría, historial y objetivos competitivos.</p>
+        </div>
+        <div class="card">
+          <h3>Nutrición inteligente</h3>
+          <p>Plan alimenticio dinámico con micro y macronutrientes ajustados al ciclo de entrenamiento.</p>
+        </div>
+        <div class="card">
+          <h3>Asistente 24/7</h3>
+          <p>Chatbot especializado y análisis de imágenes para seguimiento físico y técnico.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALETA -->
+    <section>
+      <h2>🎨 Paleta de marca</h2>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="chip" style="background:var(--c1)"></div>
+          <div class="meta">#96DAB8</div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:var(--c2)"></div>
+          <div class="meta">#F0D7D6</div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:var(--c3)"></div>
+          <div class="meta">#EC2A00</div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:var(--c4)"></div>
+          <div class="meta">#E6512C</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO / CTA -->
+    <section id="contacto" class="card">
+      <div class="grid cols-2">
+        <div>
+          <h2>¿Quieres colaborar o invertir?</h2>
+          <p>Estamos listos para llevar Atleta Pro a la siguiente fase. Escríbenos y te compartimos el roadmap, prototipo y presupuesto.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); this.reset(); alert('¡Gracias! Te contactaremos pronto.');">
+          <div class="grid" style="gap:12px">
+            <input required placeholder="Nombre" style="padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.25); color:var(--text)" />
+            <input required type="email" placeholder="Email" style="padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.25); color:var(--text)" />
+            <textarea rows="4" placeholder="Cuéntanos tu interés" style="padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(0,0,0,.25); color:var(--text)"></textarea>
+            <button class="cta" type="submit">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="y"></span> Elite Performance Group · App: Atleta Pro · Hecho con ❤️ y ciencia del deporte
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
